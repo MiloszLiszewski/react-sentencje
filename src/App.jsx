@@ -9,18 +9,26 @@ function App() {
  const [status, setStatus] = useState('wczytywanie');
  const [motyw, setMotyw] = useState('jasny');
  useEffect(() => {
+ let ignoruj = false;
  async function wczytaj() {
  try {
  const odpowiedz = await fetch('/sentencje.json');
  const dane = await odpowiedz.json();
+ if (!ignoruj) {
  setLista(dane);
  setStatus('gotowe');
+ }
  } catch (blad) {
  console.error(blad);
+ if (!ignoruj) {
  setStatus('blad');
  }
  }
+ }
  wczytaj();
+ return () => {
+ ignoruj = true;
+ };
  }, []);
  function zmienMotyw() {
  setMotyw(motyw === 'jasny' ? 'ciemny' : 'jasny');
