@@ -12,8 +12,10 @@ function App() {
  let ignoruj = false;
  async function wczytaj() {
  try {
- const odpowiedz = await fetch('/sentencje.json');
- const dane = await odpowiedz.json();
+const odpowiedz = await fetch('/api/sentencje');
+const teksty = await odpowiedz.json();
+ const dane = teksty.map((tekst, numer) => ({ id: numer, tekst: tekst }));
+
  if (!ignoruj) {
  setLista(dane);
  setStatus('gotowe');
