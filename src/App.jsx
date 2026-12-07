@@ -46,6 +46,7 @@ function App() {
  <Route path="/" element={<ListaSentencji lista={lista} />} />
  <Route path="/dodaj" element={<Formularz onDodaj={dodaj} />} />
  <Route path="/chwila" element={<SentencjaChwili lista={lista} />} />
+ <Route path="/sentencja/:id" element={<Szczegoly lista={lista} />} />
  </Routes>
  )}
  </MotywContext>
